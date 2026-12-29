@@ -62,7 +62,7 @@ function kaart(k,d){const s=$("#"+k),st=d?d.discord_status:"offline",eigen=d&&(d
  const t=el("div");t.append(el("p","lied",m.song),el("p","artiest",(m.artist||"").replace(/;/g,",")));z.append(t)}
 async function haal(k,id){try{const r=await fetch("https://api.lanyard.rest/v1/users/"+id,{cache:"no-store"}),j=await r.json();if(j.success)kaart(k,j.data)}catch{/* geen verbinding: laat staan wat er stond */}}
 for(const k of["f","m"]){const id=P.get(k),a=$("#"+k+" a"),u=pagina(P.get(k+"p"));
- if(u){a.href=u;a.target="_top";a.hidden=false}
+ if(u){a.href=/Notion|Electron/i.test(navigator.userAgent)?u.replace("https://app.notion.com/p/","notion://www.notion.so/"):u;a.target="_blank";a.textContent={f:"Floris’s",m:"Marnix’s"}[k]+" pagina";a.hidden=false}
  if(/^\d{15,22}$/.test(id||"")){haal(k,id);setInterval(()=>document.hidden||haal(k,id),15000);document.addEventListener("visibilitychange",()=>document.hidden||haal(k,id))}
  else{$("#"+k+" .status").textContent="Nog niet gekoppeld";$("#"+k+" .stil").textContent="Hier komt je muziek"}}
 
